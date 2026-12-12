@@ -1,0 +1,9 @@
+{"timestamp":"2026-12-12T10:00:01Z","event_type":"dns","src_ip":"192.0.2.10","dest_ip":"192.0.2.53","dns":{"rrname":"a.example.test"}}
+{"timestamp":"2026-12-12T10:00:05Z","event_type":"dns","src_ip":"192.0.2.10","dest_ip":"192.0.2.53","dns":{"rrname":"b.example.test"}}
+{"timestamp":"2026-12-12T10:00:10Z","event_type":"dns","src_ip":"192.0.2.10","dest_ip":"192.0.2.53","dns":{"rrname":"c.example.test"}}
+{"timestamp":"2026-12-12T10:00:15Z","event_type":"dns","src_ip":"192.0.2.10","dest_ip":"192.0.2.53","dns":{"rrname":"d.example.test"}}
+{"timestamp":"2026-12-12T10:00:20Z","event_type":"dns","src_ip":"192.0.2.10","dest_ip":"192.0.2.53","dns":{"rrname":"e.example.test"}}
+{"timestamp":"2026-12-12T10:00:25Z","event_type":"dns","src_ip":"192.0.2.10","dest_ip":"192.0.2.53","dns":{"rrname":"f.example.test"}}
+{"timestamp":"2026-12-12T10:00:30Z","event_type":"dns","src_ip":"192.0.2.10","dest_ip":"192.0.2.53","dns":{"rrname":"g.example.test"}}
+{"timestamp":"2026-12-12T10:00:35Z","event_type":"alert","src_ip":"192.0.2.20","dest_ip":"192.0.2.30","alert":{"signature":"TRAINING suspicious connection","severity":1}}
+{"timestamp":"2026-12-12T10:00:40Z","event_type":"flow","src_ip":"192.0.2.40","dest_ip":"192.0.2.50","flow":{"pkts_toserver":2}}

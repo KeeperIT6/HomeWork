@@ -1,0 +1,7 @@
+{
+  "description": "Synthetic VirusTotal-style response; never a real reputation verdict",
+  "responses": [{"data": {
+    "id": "192.0.2.20", "type": "ip_address",
+    "attributes": {"last_analysis_stats": {"malicious": 3, "suspicious": 1, "harmless": 50, "undetected": 10}}
+  }}]
+}
