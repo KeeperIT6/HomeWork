@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-12T09:37:28.118977+00:00",
+  "generated_at": "2026-12-12T10:15:54.884938+00:00",
   "mode": "live",
-  "status": "partial",
+  "status": "complete",
   "sources": {
     "suricata": {
       "status": "ok",
@@ -10,9 +10,14 @@
       "path": "data/eve.json"
     },
     "virustotal": {
-      "status": "error",
+      "status": "ok",
       "synthetic": false,
-      "checks": []
+      "checks": [
+        {
+          "ip": "1.1.1.1",
+          "status": "ok"
+        }
+      ]
     }
   },
   "dns_threshold_per_fixed_minute": 5,
@@ -57,9 +62,7 @@
       "message": "[SIMULATED NOTIFICATION] MEDIUM: frequent_dns at 192.0.2.10"
     }
   ],
-  "errors": [
-    "VIRUSTOTAL_API_KEY environment variable is missing"
-  ],
+  "errors": [],
   "limitations": [
     "Heuristics are not proof of compromise.",
     "Bundled Suricata events are synthetic.",
