@@ -1,0 +1,23 @@
+[
+  {
+    "ip": "192.0.2.20",
+    "kind": "high_priority_alert",
+    "action": "console_notification",
+    "simulated": true,
+    "message": "[SIMULATED NOTIFICATION] HIGH: high_priority_alert at 192.0.2.20"
+  },
+  {
+    "ip": "192.0.2.10",
+    "kind": "frequent_dns",
+    "action": "console_notification",
+    "simulated": true,
+    "message": "[SIMULATED NOTIFICATION] MEDIUM: frequent_dns at 192.0.2.10"
+  },
+  {
+    "ip": "192.0.2.20",
+    "kind": "ip_reputation",
+    "action": "console_notification",
+    "simulated": true,
+    "message": "[SIMULATED NOTIFICATION] HIGH: ip_reputation at 192.0.2.20"
+  }
+]

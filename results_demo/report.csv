@@ -1,0 +1,4 @@
+source,kind,ip,severity,count,details,synthetic
+suricata,high_priority_alert,192.0.2.20,high,1,TRAINING suspicious connection,True
+suricata,frequent_dns,192.0.2.10,medium,7,7 DNS events in fixed UTC minute 2026-12-12T10:00:00+00:00 (threshold 5),True
+virustotal,ip_reputation,192.0.2.20,high,4,"Vendor verdicts: malicious=3, suspicious=1; not confirmed compromise",True

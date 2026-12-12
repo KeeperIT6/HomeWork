@@ -1,0 +1,84 @@
+{
+  "generated_at": "2026-12-12T09:37:27.490558+00:00",
+  "mode": "demo",
+  "status": "complete",
+  "sources": {
+    "suricata": {
+      "status": "ok",
+      "events": 9,
+      "synthetic": true,
+      "path": "data/eve.json"
+    },
+    "virustotal": {
+      "status": "ok",
+      "synthetic": true,
+      "checks": 1,
+      "path": "data/virustotal_demo.json"
+    }
+  },
+  "dns_threshold_per_fixed_minute": 5,
+  "summary": {
+    "findings": 3,
+    "unique_ips": 2,
+    "notifications": 3
+  },
+  "findings": [
+    {
+      "source": "suricata",
+      "kind": "high_priority_alert",
+      "ip": "192.0.2.20",
+      "severity": "high",
+      "count": 1,
+      "details": "TRAINING suspicious connection",
+      "synthetic": true
+    },
+    {
+      "source": "suricata",
+      "kind": "frequent_dns",
+      "ip": "192.0.2.10",
+      "severity": "medium",
+      "count": 7,
+      "details": "7 DNS events in fixed UTC minute 2026-12-12T10:00:00+00:00 (threshold 5)",
+      "synthetic": true
+    },
+    {
+      "source": "virustotal",
+      "kind": "ip_reputation",
+      "ip": "192.0.2.20",
+      "severity": "high",
+      "count": 4,
+      "details": "Vendor verdicts: malicious=3, suspicious=1; not confirmed compromise",
+      "synthetic": true
+    }
+  ],
+  "actions": [
+    {
+      "ip": "192.0.2.20",
+      "kind": "high_priority_alert",
+      "action": "console_notification",
+      "simulated": true,
+      "message": "[SIMULATED NOTIFICATION] HIGH: high_priority_alert at 192.0.2.20"
+    },
+    {
+      "ip": "192.0.2.10",
+      "kind": "frequent_dns",
+      "action": "console_notification",
+      "simulated": true,
+      "message": "[SIMULATED NOTIFICATION] MEDIUM: frequent_dns at 192.0.2.10"
+    },
+    {
+      "ip": "192.0.2.20",
+      "kind": "ip_reputation",
+      "action": "console_notification",
+      "simulated": true,
+      "message": "[SIMULATED NOTIFICATION] HIGH: ip_reputation at 192.0.2.20"
+    }
+  ],
+  "errors": [],
+  "limitations": [
+    "Heuristics are not proof of compromise.",
+    "Bundled Suricata events are synthetic.",
+    "Demo mode does not contact VirusTotal.",
+    "Fixed minute windows can split bursts at minute boundaries."
+  ]
+}

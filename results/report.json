@@ -1,0 +1,69 @@
+{
+  "generated_at": "2026-12-12T09:37:28.118977+00:00",
+  "mode": "live",
+  "status": "partial",
+  "sources": {
+    "suricata": {
+      "status": "ok",
+      "events": 9,
+      "synthetic": true,
+      "path": "data/eve.json"
+    },
+    "virustotal": {
+      "status": "error",
+      "synthetic": false,
+      "checks": []
+    }
+  },
+  "dns_threshold_per_fixed_minute": 5,
+  "summary": {
+    "findings": 2,
+    "unique_ips": 2,
+    "notifications": 2
+  },
+  "findings": [
+    {
+      "source": "suricata",
+      "kind": "high_priority_alert",
+      "ip": "192.0.2.20",
+      "severity": "high",
+      "count": 1,
+      "details": "TRAINING suspicious connection",
+      "synthetic": true
+    },
+    {
+      "source": "suricata",
+      "kind": "frequent_dns",
+      "ip": "192.0.2.10",
+      "severity": "medium",
+      "count": 7,
+      "details": "7 DNS events in fixed UTC minute 2026-12-12T10:00:00+00:00 (threshold 5)",
+      "synthetic": true
+    }
+  ],
+  "actions": [
+    {
+      "ip": "192.0.2.20",
+      "kind": "high_priority_alert",
+      "action": "console_notification",
+      "simulated": true,
+      "message": "[SIMULATED NOTIFICATION] HIGH: high_priority_alert at 192.0.2.20"
+    },
+    {
+      "ip": "192.0.2.10",
+      "kind": "frequent_dns",
+      "action": "console_notification",
+      "simulated": true,
+      "message": "[SIMULATED NOTIFICATION] MEDIUM: frequent_dns at 192.0.2.10"
+    }
+  ],
+  "errors": [
+    "VIRUSTOTAL_API_KEY environment variable is missing"
+  ],
+  "limitations": [
+    "Heuristics are not proof of compromise.",
+    "Bundled Suricata events are synthetic.",
+    "Demo mode does not contact VirusTotal.",
+    "Fixed minute windows can split bursts at minute boundaries."
+  ]
+}
