@@ -1,4 +1,5 @@
-source,kind,ip,severity,count,details,synthetic
-suricata,high_priority_alert,192.0.2.20,high,1,TRAINING suspicious connection,True
-suricata,frequent_dns,192.0.2.10,medium,7,7 DNS events in fixed UTC minute 2026-12-12T10:00:00+00:00 (threshold 5),True
-virustotal,ip_reputation,192.0.2.20,high,4,"Vendor verdicts: malicious=3, suspicious=1; not confirmed compromise",True
+ip,kind,risk_score,risk_level,event_count,peak_events_per_minute,malicious,suspicious,vt_status,log_synthetic,vt_synthetic,synthetic,vt_component,frequency_component,severity_component,sources
+192.0.2.10,suricata_alert,11.0,низкий,1,1,0,0,ok,True,True,True,0,20.0,33.33,"['suricata', 'virustotal']"
+192.0.2.20,frequent_dns,30.0,средний,5,5,0,0,ok,True,True,True,0,100.0,0.0,"['suricata', 'virustotal']"
+192.0.2.30,suricata_alert+ip_reputation,59.5,высокий,1,1,7,0,ok,True,True,True,70,20.0,100.0,"['suricata', 'virustotal']"
+192.0.2.40,suricata_alert+frequent_dns+ip_reputation,94.5,критический,6,6,9,0,ok,True,True,True,90,100.0,100.0,"['suricata', 'virustotal']"

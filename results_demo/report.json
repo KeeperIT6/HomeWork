@@ -1,84 +1,197 @@
 {
-  "generated_at": "2026-12-12T10:15:53.778082+00:00",
+  "generated_at": "2026-12-12T10:31:54.834650+00:00",
   "mode": "demo",
   "status": "complete",
   "sources": {
     "suricata": {
       "status": "ok",
-      "events": 9,
+      "events": 14,
       "synthetic": true,
-      "path": "data/eve.json"
+      "path": "data/eve_advanced.json"
     },
     "virustotal": {
       "status": "ok",
       "synthetic": true,
-      "checks": 1,
-      "path": "data/virustotal_demo.json"
+      "checks": [
+        {
+          "ip": "1.1.1.1",
+          "status": "ok"
+        },
+        {
+          "ip": "192.0.2.10",
+          "status": "ok"
+        },
+        {
+          "ip": "192.0.2.20",
+          "status": "ok"
+        },
+        {
+          "ip": "192.0.2.30",
+          "status": "ok"
+        },
+        {
+          "ip": "192.0.2.40",
+          "status": "ok"
+        }
+      ]
     }
+  },
+  "risk_formula": {
+    "vt_weight": 0.55,
+    "frequency_weight": 0.3,
+    "severity_weight": 0.15,
+    "malicious_points": 10,
+    "suspicious_points": 5,
+    "medium_min": 25,
+    "high_min": 50,
+    "critical_min": 75
   },
   "dns_threshold_per_fixed_minute": 5,
   "summary": {
-    "findings": 3,
-    "unique_ips": 2,
-    "notifications": 3
+    "findings": 4,
+    "unique_ips": 4,
+    "notifications": 2,
+    "simulated_blocks": 1,
+    "risk_levels": {
+      "низкий": 1,
+      "средний": 1,
+      "высокий": 1,
+      "критический": 1
+    }
   },
   "findings": [
     {
-      "source": "suricata",
-      "kind": "high_priority_alert",
-      "ip": "192.0.2.20",
-      "severity": "high",
-      "count": 1,
-      "details": "TRAINING suspicious connection",
-      "synthetic": true
-    },
-    {
-      "source": "suricata",
-      "kind": "frequent_dns",
       "ip": "192.0.2.10",
-      "severity": "medium",
-      "count": 7,
-      "details": "7 DNS events in fixed UTC minute 2026-12-12T10:00:00+00:00 (threshold 5)",
-      "synthetic": true
+      "kind": "suricata_alert",
+      "risk_score": 11.0,
+      "risk_level": "низкий",
+      "event_count": 1,
+      "peak_events_per_minute": 1,
+      "malicious": 0,
+      "suspicious": 0,
+      "vt_status": "ok",
+      "log_synthetic": true,
+      "vt_synthetic": true,
+      "synthetic": true,
+      "sources": [
+        "suricata",
+        "virustotal"
+      ],
+      "risk_is_lower_bound": false,
+      "vt_component": 0,
+      "frequency_component": 20.0,
+      "severity_component": 33.33
     },
     {
-      "source": "virustotal",
-      "kind": "ip_reputation",
       "ip": "192.0.2.20",
-      "severity": "high",
-      "count": 4,
-      "details": "Vendor verdicts: malicious=3, suspicious=1; not confirmed compromise",
-      "synthetic": true
+      "kind": "frequent_dns",
+      "risk_score": 30.0,
+      "risk_level": "средний",
+      "event_count": 5,
+      "peak_events_per_minute": 5,
+      "malicious": 0,
+      "suspicious": 0,
+      "vt_status": "ok",
+      "log_synthetic": true,
+      "vt_synthetic": true,
+      "synthetic": true,
+      "sources": [
+        "suricata",
+        "virustotal"
+      ],
+      "risk_is_lower_bound": false,
+      "vt_component": 0,
+      "frequency_component": 100,
+      "severity_component": 0
+    },
+    {
+      "ip": "192.0.2.30",
+      "kind": "suricata_alert+ip_reputation",
+      "risk_score": 59.5,
+      "risk_level": "высокий",
+      "event_count": 1,
+      "peak_events_per_minute": 1,
+      "malicious": 7,
+      "suspicious": 0,
+      "vt_status": "ok",
+      "log_synthetic": true,
+      "vt_synthetic": true,
+      "synthetic": true,
+      "sources": [
+        "suricata",
+        "virustotal"
+      ],
+      "risk_is_lower_bound": false,
+      "vt_component": 70,
+      "frequency_component": 20.0,
+      "severity_component": 100
+    },
+    {
+      "ip": "192.0.2.40",
+      "kind": "suricata_alert+frequent_dns+ip_reputation",
+      "risk_score": 94.5,
+      "risk_level": "критический",
+      "event_count": 6,
+      "peak_events_per_minute": 6,
+      "malicious": 9,
+      "suspicious": 0,
+      "vt_status": "ok",
+      "log_synthetic": true,
+      "vt_synthetic": true,
+      "synthetic": true,
+      "sources": [
+        "suricata",
+        "virustotal"
+      ],
+      "risk_is_lower_bound": false,
+      "vt_component": 90,
+      "frequency_component": 100,
+      "severity_component": 100
     }
   ],
   "actions": [
     {
-      "ip": "192.0.2.20",
-      "kind": "high_priority_alert",
-      "action": "console_notification",
-      "simulated": true,
-      "message": "[SIMULATED NOTIFICATION] HIGH: high_priority_alert at 192.0.2.20"
-    },
-    {
       "ip": "192.0.2.10",
-      "kind": "frequent_dns",
-      "action": "console_notification",
+      "risk_level": "низкий",
+      "action": "log_only",
       "simulated": true,
-      "message": "[SIMULATED NOTIFICATION] MEDIUM: frequent_dns at 192.0.2.10"
+      "message": "[SIMULATED] log_only ip=192.0.2.10 risk=11.0 level=низкий"
     },
     {
       "ip": "192.0.2.20",
-      "kind": "ip_reputation",
-      "action": "console_notification",
+      "risk_level": "средний",
+      "action": "review_log",
       "simulated": true,
-      "message": "[SIMULATED NOTIFICATION] HIGH: ip_reputation at 192.0.2.20"
+      "message": "[SIMULATED] review_log ip=192.0.2.20 risk=30.0 level=средний"
+    },
+    {
+      "ip": "192.0.2.30",
+      "risk_level": "высокий",
+      "action": "notification",
+      "simulated": true,
+      "message": "[SIMULATED] notification ip=192.0.2.30 risk=59.5 level=высокий"
+    },
+    {
+      "ip": "192.0.2.40",
+      "risk_level": "критический",
+      "action": "simulated_block",
+      "simulated": true,
+      "message": "[SIMULATED] simulated_block ip=192.0.2.40 risk=94.5 level=критический"
+    },
+    {
+      "ip": "192.0.2.40",
+      "risk_level": "критический",
+      "action": "notification",
+      "simulated": true,
+      "message": "[SIMULATED] notification ip=192.0.2.40 risk=94.5 level=критический"
     }
   ],
   "errors": [],
   "limitations": [
     "Heuristics are not proof of compromise.",
-    "Bundled Suricata events are synthetic.",
-    "Demo mode does not contact VirusTotal.",
-    "Fixed minute windows can split bursts at minute boundaries."
+    "Bundled logs and demo API responses are synthetic.",
+    "Non-global IPs are not sent to real VirusTotal; their VT evidence is unknown, not clean.",
+    "Missing VT evidence contributes zero: risk_is_lower_bound=true; score may underestimate risk.",
+    "Fixed UTC minute windows can split bursts. No real firewall or external notification is used."
   ]
 }

@@ -1,16 +1,30 @@
 [
   {
-    "ip": "192.0.2.20",
-    "kind": "high_priority_alert",
-    "action": "console_notification",
+    "ip": "192.0.2.10",
+    "risk_level": "низкий",
+    "action": "log_only",
     "simulated": true,
-    "message": "[SIMULATED NOTIFICATION] HIGH: high_priority_alert at 192.0.2.20"
+    "message": "[SIMULATED] log_only ip=192.0.2.10 risk=11.0 level=низкий"
   },
   {
-    "ip": "192.0.2.10",
-    "kind": "frequent_dns",
-    "action": "console_notification",
+    "ip": "192.0.2.20",
+    "risk_level": "средний",
+    "action": "review_log",
     "simulated": true,
-    "message": "[SIMULATED NOTIFICATION] MEDIUM: frequent_dns at 192.0.2.10"
+    "message": "[SIMULATED] review_log ip=192.0.2.20 risk=30.0 level=средний"
+  },
+  {
+    "ip": "192.0.2.30",
+    "risk_level": "низкий",
+    "action": "log_only",
+    "simulated": true,
+    "message": "[SIMULATED] log_only ip=192.0.2.30 risk=21.0 level=низкий"
+  },
+  {
+    "ip": "192.0.2.40",
+    "risk_level": "средний",
+    "action": "review_log",
+    "simulated": true,
+    "message": "[SIMULATED] review_log ip=192.0.2.40 risk=45.0 level=средний"
   }
 ]
