@@ -1,0 +1,14 @@
+{"timestamp":"2026-12-12T10:00:01Z","src_ip":"192.0.2.10","dest_ip":"192.0.2.53","event_type":"alert","alert":{"severity":3,"signature":"SYNTHETIC TRAINING alert"}}
+{"timestamp":"2026-12-12T10:00:02Z","src_ip":"192.0.2.20","dest_ip":"192.0.2.53","event_type":"dns","dns":{"rrname":"training.example.test"}}
+{"timestamp":"2026-12-12T10:00:03Z","src_ip":"192.0.2.20","dest_ip":"192.0.2.53","event_type":"dns","dns":{"rrname":"training.example.test"}}
+{"timestamp":"2026-12-12T10:00:04Z","src_ip":"192.0.2.20","dest_ip":"192.0.2.53","event_type":"dns","dns":{"rrname":"training.example.test"}}
+{"timestamp":"2026-12-12T10:00:05Z","src_ip":"192.0.2.20","dest_ip":"192.0.2.53","event_type":"dns","dns":{"rrname":"training.example.test"}}
+{"timestamp":"2026-12-12T10:00:06Z","src_ip":"192.0.2.20","dest_ip":"192.0.2.53","event_type":"dns","dns":{"rrname":"training.example.test"}}
+{"timestamp":"2026-12-12T10:00:10Z","src_ip":"192.0.2.30","dest_ip":"192.0.2.53","event_type":"alert","alert":{"severity":1,"signature":"SYNTHETIC TRAINING alert"}}
+{"timestamp":"2026-12-12T10:00:11Z","src_ip":"192.0.2.40","dest_ip":"192.0.2.53","event_type":"dns","dns":{"rrname":"training.example.test"}}
+{"timestamp":"2026-12-12T10:00:12Z","src_ip":"192.0.2.40","dest_ip":"192.0.2.53","event_type":"dns","dns":{"rrname":"training.example.test"}}
+{"timestamp":"2026-12-12T10:00:13Z","src_ip":"192.0.2.40","dest_ip":"192.0.2.53","event_type":"dns","dns":{"rrname":"training.example.test"}}
+{"timestamp":"2026-12-12T10:00:14Z","src_ip":"192.0.2.40","dest_ip":"192.0.2.53","event_type":"dns","dns":{"rrname":"training.example.test"}}
+{"timestamp":"2026-12-12T10:00:15Z","src_ip":"192.0.2.40","dest_ip":"192.0.2.53","event_type":"dns","dns":{"rrname":"training.example.test"}}
+{"timestamp":"2026-12-12T10:00:16Z","src_ip":"192.0.2.40","dest_ip":"192.0.2.53","event_type":"alert","alert":{"severity":1,"signature":"SYNTHETIC TRAINING alert"}}
+{"timestamp":"2026-12-12T10:00:17Z","src_ip":"1.1.1.1","dest_ip":"192.0.2.53","event_type":"flow"}

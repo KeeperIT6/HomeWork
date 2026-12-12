@@ -1,0 +1,10 @@
+{
+  "description": "SYNTHETIC fixtures; not real IP reputation verdicts",
+  "responses": [
+    {"data":{"id":"192.0.2.10","type":"ip_address","attributes":{"last_analysis_stats":{"malicious":0,"suspicious":0}}}},
+    {"data":{"id":"192.0.2.20","type":"ip_address","attributes":{"last_analysis_stats":{"malicious":0,"suspicious":0}}}},
+    {"data":{"id":"192.0.2.30","type":"ip_address","attributes":{"last_analysis_stats":{"malicious":7,"suspicious":0}}}},
+    {"data":{"id":"192.0.2.40","type":"ip_address","attributes":{"last_analysis_stats":{"malicious":9,"suspicious":0}}}},
+    {"data":{"id":"1.1.1.1","type":"ip_address","attributes":{"last_analysis_stats":{"malicious":0,"suspicious":0}}}}
+  ]
+}
