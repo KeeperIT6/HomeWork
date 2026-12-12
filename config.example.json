@@ -1,0 +1,22 @@
+{
+  "logs": "data/eve_advanced.json",
+  "vt_demo": "data/virustotal_advanced_demo.json",
+  "output": "results",
+  "dns_threshold": 5,
+  "report_format": "both",
+  "timeout_connect": 5,
+  "timeout_read": 20,
+  "request_interval_seconds": 16,
+  "max_api_ips": 4,
+  "real_logs": false,
+  "risk": {
+    "vt_weight": 0.55,
+    "frequency_weight": 0.30,
+    "severity_weight": 0.15,
+    "malicious_points": 10,
+    "suspicious_points": 5,
+    "medium_min": 25,
+    "high_min": 50,
+    "critical_min": 75
+  }
+}
