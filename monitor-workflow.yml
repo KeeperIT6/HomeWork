@@ -1,0 +1,68 @@
+name: Generate threat reports
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'monitor.py'
+      - 'test_monitor.py'
+      - 'requirements.txt'
+      - 'data/**'
+      - '.github/workflows/monitor.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: threat-report-main
+  cancel-in-progress: false
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Run unit tests
+        run: python -m unittest -v
+      - name: Generate reproducible demo report
+        run: python monitor.py --mode demo --output results_demo
+      - name: Query real VirusTotal API and generate submission results
+        id: live
+        continue-on-error: true
+        env:
+          VIRUSTOTAL_API_KEY: ${{ secrets.VIRUSTOTAL_API_KEY }}
+        run: python monitor.py --mode live --ips 1.1.1.1 --output results
+      - name: Upload reports as build artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: threat-monitor-reports
+          path: |
+            results/
+            results_demo/
+          if-no-files-found: warn
+      - name: Commit reports and PNG graphs to repository
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for directory in results results_demo; do
+            if [ -d "$directory" ]; then git add "$directory"; fi
+          done
+          if ! git diff --cached --quiet; then
+            git commit -m 'Save generated threat reports and PNG graphs [skip ci]'
+            git push origin HEAD:main
+          fi
+      - name: Require successful live API collection
+        if: always()
+        env:
+          LIVE_OUTCOME: ${{ steps.live.outcome }}
+        run: |
+          if [ "$LIVE_OUTCOME" != 'success' ]; then
+            echo 'Live collection did not succeed. Check the VIRUSTOTAL_API_KEY secret and report errors.'
+            exit 1
+          fi
