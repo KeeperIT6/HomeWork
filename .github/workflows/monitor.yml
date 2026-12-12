@@ -55,7 +55,21 @@ jobs:
           done
           if ! git diff --cached --quiet; then
             git commit -m 'Save generated threat reports and PNG graphs [skip ci]'
-            git push origin HEAD:main
+                        published=false
+            for attempt in 1 2 3 4 5; do
+              git fetch origin main
+              git rebase -X theirs origin/main
+              if git push origin HEAD:main; then
+                published=true
+                break
+              fi
+              echo "Main changed during publishing; retry $attempt"
+              sleep 3
+            done
+            if [ "$published" != true ]; then
+              echo "Failed to publish reports after 5 attempts"
+              exit 1
+            fi
           fi
       - name: Require successful live API collection
         if: always()
