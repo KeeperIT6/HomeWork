@@ -16,9 +16,9 @@
 2026-12-17 23:46:30,162 INFO [SIMULATED] log_only ip=192.0.2.30 risk=21.0 level=низкий
 2026-12-17 23:46:30,162 INFO [SIMULATED] review_log ip=192.0.2.40 risk=45.0 level=средний
 2026-12-17 23:46:30,286 INFO Report status=complete findings=4 output=results
-2026-12-17 23:55:48,827 INFO Starting monitor mode=live
-2026-12-17 23:55:49,164 INFO [SIMULATED] log_only ip=192.0.2.10 risk=11.0 level=низкий
-2026-12-17 23:55:49,164 INFO [SIMULATED] review_log ip=192.0.2.20 risk=30.0 level=средний
-2026-12-17 23:55:49,164 INFO [SIMULATED] log_only ip=192.0.2.30 risk=21.0 level=низкий
-2026-12-17 23:55:49,164 INFO [SIMULATED] review_log ip=192.0.2.40 risk=45.0 level=средний
-2026-12-17 23:55:49,313 INFO Report status=complete findings=4 output=results
+2026-12-17 23:56:21,971 INFO Starting monitor mode=live
+2026-12-17 23:56:22,408 INFO [SIMULATED] log_only ip=192.0.2.10 risk=11.0 level=низкий
+2026-12-17 23:56:22,408 INFO [SIMULATED] review_log ip=192.0.2.20 risk=30.0 level=средний
+2026-12-17 23:56:22,408 INFO [SIMULATED] log_only ip=192.0.2.30 risk=21.0 level=низкий
+2026-12-17 23:56:22,408 INFO [SIMULATED] review_log ip=192.0.2.40 risk=45.0 level=средний
+2026-12-17 23:56:22,587 INFO Report status=complete findings=4 output=results
