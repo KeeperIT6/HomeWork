@@ -19,3 +19,10 @@
 2026-12-17 23:46:29,116 INFO [SIMULATED] simulated_block ip=192.0.2.40 risk=94.5 level=критический
 2026-12-17 23:46:29,116 INFO [SIMULATED] notification ip=192.0.2.40 risk=94.5 level=критический
 2026-12-17 23:46:29,240 INFO Report status=complete findings=4 output=results_demo
+2026-12-17 23:55:48,062 INFO Starting monitor mode=demo
+2026-12-17 23:55:48,073 INFO [SIMULATED] log_only ip=192.0.2.10 risk=11.0 level=низкий
+2026-12-17 23:55:48,073 INFO [SIMULATED] review_log ip=192.0.2.20 risk=30.0 level=средний
+2026-12-17 23:55:48,073 INFO [SIMULATED] notification ip=192.0.2.30 risk=59.5 level=высокий
+2026-12-17 23:55:48,073 INFO [SIMULATED] simulated_block ip=192.0.2.40 risk=94.5 level=критический
+2026-12-17 23:55:48,073 INFO [SIMULATED] notification ip=192.0.2.40 risk=94.5 level=критический
+2026-12-17 23:55:48,218 INFO Report status=complete findings=4 output=results_demo
